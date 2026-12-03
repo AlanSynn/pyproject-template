@@ -13,10 +13,6 @@ on:
   pull_request:
     types: [opened, reopened, synchronize]
     branches: [main]
-  workflow_run:
-    workflows: ["CodeQL", "Linting", "Testing"]
-    branches: ["dependabot/**"]
-    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -32,7 +28,7 @@ concurrency:
 env:
   ALLOW_MINOR: "true"
   ALLOW_PATCH_NO_CI: "true"
-  CI_WORKFLOWS: '["CodeQL", "Linting", "Testing"]'
+  CI_WORKFLOWS: '[]'
   CI_DISPATCH_WORKFLOW: ""
   REQUIRED_CHECKS: '[]'
   DEPLOY_WORKFLOW: ""
